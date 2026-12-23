@@ -167,3 +167,59 @@ var
           name: (identifier)))
       type: (type_expression
         (identifier)))))
+
+================================================================================
+Leading comments in indented blocks belong to statement_list
+================================================================================
+
+suite "Some tests":
+  # Everything in here is a test
+
+  test "Basic":
+    # Some check
+    check 1 + 1 == 2
+  # Test
+  test("another"):
+    check false
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (call
+    function: (identifier)
+    (argument_list
+      (interpreted_string_literal
+        (string_content))
+      (statement_list
+        (comment
+          (comment_content))
+        (call
+          function: (identifier)
+          (argument_list
+            (interpreted_string_literal
+              (string_content))
+            (statement_list
+              (comment
+                (comment_content))
+              (call
+                function: (identifier)
+                (argument_list
+                  (infix_expression
+                    left: (infix_expression
+                      left: (integer_literal)
+                      operator: (operator)
+                      right: (integer_literal))
+                    operator: (operator)
+                    right: (integer_literal)))))))
+        (comment
+          (comment_content))
+        (call
+          function: (identifier)
+          (argument_list
+            (interpreted_string_literal
+              (string_content))
+            (statement_list
+              (call
+                function: (identifier)
+                (argument_list
+                  (identifier))))))))))

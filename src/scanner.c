@@ -791,6 +791,19 @@ LEX_FN(lex_indent)
   indent_value current_layout = indent_vec_back(&ctx->state->layout_stack);
 
   if (context_lookahead(ctx) == '#') {
+    // A leading comment at the start of an indented block should be part of
+    // that block's statement_list. Emit LAYOUT_START early enough so the
+    // comment is parsed as an extra within the new statement_list rather than
+    // in the enclosing argument_list.
+    if (current_indent > current_layout &&
+        valid_tokens_test(ctx->valid_tokens, LAYOUT_START)) {
+      if (indent_vec_push(&ctx->state->layout_stack, current_indent) < 0) {
+        DBG("could not extend layout stack");
+        return false;
+      }
+      return context_finish(ctx, LAYOUT_START);
+    }
+
     // Comments are extras, so they would otherwise join this layout before
     // the next code token gets a chance to end it. Only end the layout before
     // an outdented comment when the following code is outdented as well.
